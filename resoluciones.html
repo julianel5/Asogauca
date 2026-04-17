@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+    <title>Informes</title>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="media/logo slogan.svg" alt="Logo" class="main-logo">
+            <span class="brand-name">Asogauca</span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="programaciones.html">Programaciones</a></li>
+                <li class="has-dropdown">
+                    <a href="servicios.html">Servicios</a>
+                    <ul class="dropdown">
+                        <li><a href="ciclos_de_vacunacion.html">Ciclos de vacunación</a></li>
+                        <li><a href="capacitacion_y_formacion.html">Capacitación y formación</a></li>
+                        <li><a href="ejecucion_de_proyectos.html">Ejecución de proyectos</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="informes.html" class="active">Informes</a>
+                    <ul class="dropdown">
+                        <li><a href="financiero.html">financiero</a></li>
+                        <li><a href="resoluciones.html">resoluciones</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <a href="#" class="btn-nav">Contáctanos</a>
+    </header>
+
+
+
+
+
+    <div class="content-wrapper"> 
+        <main style="padding: 100px 20px; text-align: center;">
+            <section class="downloads-section">
+                <h2 class="title-centered">Resoluciones</h2>
+                <div class="underline"></div>
+
+                <div class="dropdown-container">
+                    <button class="dropdown-trigger">
+                        Seleccionar archivo para descargar
+                        <span class="arrow">▼</span>
+                    </button>
+
+                    <ul class="download-list">
+                        <li>
+                            <a href="documentos/camara de comercio.pdf" download>
+                                <img src="media/pdf.png" alt="PDF" class="pdf-icon">
+                                <span>Camara de comercio</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="documentos/resolucion comercializacion ICA.pdf" download>
+                                <img src="media/pdf.png" alt="PDF" class="pdf-icon">
+                                <span>Resolución Comercialización ICA</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="documentos/resolucion EPSEA - Asogauca.pdf" download>
+                                <img src="media/pdf.png" alt="PDF" class="pdf-icon">
+                                <span>Resolución EPSEA</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="documentos/Rut Asogauca 2026.pdf" download>
+                                <img src="media/pdf.png" alt="PDF" class="pdf-icon">
+                                <span>Rut Asogauca</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+
+
+
+
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section branding">
+                <div class="logo-container">
+                    <img src="media/logo slogan.svg" alt="Logo Asogauca" class="footer-logo">
+                    <span class="brand-name">Asogauca</span>
+                </div>
+                <p>Representando y fortaleciendo el sector agropecuario de nuestra región desde 1997.</p>
+            </div>
+
+            <div class="footer-section links">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="programaciones.html">Programaciones</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="informes.html">Informes</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h4>Contacto</h4>
+                <p><strong>Ubicación:</strong> Coliseo de Ferias Jaime Yepes Rodríguez - Km 6 Troncal - Campo Alegre</p>
+                <p>Caucasia, Antioquia</p>
+                <p><strong>Celulares:</strong> 311 761 74 26 - 313 744 44 08</p>
+                <p><strong>E-mail:</strong> <a href="mailto:asogauca@gmail.com">asogauca@gmail.com</a></p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Asogauca - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+
+
+    <script>
+        const trigger = document.querySelector('.dropdown-trigger');
+        const list = document.querySelector('.download-list');
+        const arrow = document.querySelector('.arrow');
+
+        trigger.addEventListener('click', () => {
+            list.classList.toggle('active');
+            arrow.classList.toggle('active-arrow');
+        });
+    </script>
+</body>
+</html>

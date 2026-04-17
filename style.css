@@ -1,0 +1,889 @@
+:root {
+    --primary-green: #7eb327;
+    --dark-blue: #2c3e8c;
+    --gold: #9D6E06;
+    /* Degradado exacto de la imagen: Azul oscuro -> Azul medio -> Verde */
+    --hero-gradient: linear-gradient(90deg, #2c3e8c 0%, #3a5cc5 50%, #7eb327 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    /* Degradado lineal suave con tus colores */
+    background: linear-gradient(180deg, 
+        rgba(255, 255, 255, 1) 0%, 
+        rgba(145, 209, 34, 0.3) 40%, 
+        rgba(24, 41, 87, 0.3) 100%
+    );
+    background-attachment: fixed; /* Mantiene el fondo inmóvil mientras haces scroll */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Navbar alineada con el contenido */
+/* --- NUEVOS ESTILOS PARA LA NAVBAR OVALADA --- */
+
+ul{
+    text-align: left;
+    list-style-type: "- ";
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%; /* Espaciado interno de la barra */
+    background: #ffffff; /* Fondo blanco para la barra completa */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05); /* Sombra suave abajo */
+    position: sticky; /* Se queda fija arriba al hacer scroll */
+    top: 0;
+    z-index: 1000;
+}
+
+/* El menú de enlaces */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px; /* Espacio entre los botones ovalados */
+}
+
+/* Estilo para los botones ovalados (sin fondo por defecto) */
+.nav-links li a {
+    text-decoration: none;
+    color: var(--dark-blue); /* Tu azul corporativo #182957 */
+    font-size: 0.95rem;
+    font-weight: 700; /* Texto en negrita para mejor lectura */
+    text-transform: uppercase; /* Todo en mayúsculas como tu referencia */
+    letter-spacing: 1px;
+    padding: 12px 25px; /* Relleno: Arriba/Abajo, Izquierda/Derecha */
+    border-radius: 50px; /* --- LA CLAVE: Hace los botones ovalados --- */
+    transition: all 0.3s ease; /* Animación suave al pasar el mouse */
+}
+
+/* BOTÓN ACTIVO (Resaltado como "INICIO" en tu referencia) */
+/* Debes añadir la clase 'active' al enlace HTML de la página actual */
+.nav-links li a.active {
+    background-color: #d4e0ff; /* Azul muy pálido suave de tu referencia */
+    color: var(--dark-blue); /* Texto azul fuerte */
+    box-shadow: 0 4px 8px rgba(24, 41, 87, 0.1); /* Sombra para profundidad */
+}
+
+/* Efecto al pasar el mouse (Hover) por los botones no activos */
+.nav-links li a:not(.active):hover {
+    background-color: rgba(145, 209, 34, 0.1); /* Tu verde deslavado al 10% */
+}
+
+.logo-container { display: flex; align-items: center; gap: 10px; }
+.main-logo { height: 45px; }
+.brand-name { font-weight: 800; color: var(--dark-blue); font-size: 1.4rem; }
+
+.nav-links { display: flex; list-style: none; gap: 30px; }
+.nav-links a { text-decoration: none; color: #888; font-size: 0.95rem; font-weight: 500; }
+.nav-links a.active { color: #ccaa44; } /* Color dorado/miel del menú en la imagen */
+
+section {
+    background-color: transparent !important;
+}
+
+.btn-nav {
+    background: var(--primary-green);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* EL HERO: 100% de ancho y curva abajo */
+.hero-full-width {
+    background: var(--hero-gradient);
+    width: 100%;
+    padding: 100px 0 160px 0; /* Más padding abajo para la curva y tarjetas */
+    border-radius: 0 0 80px 80px; /* LA CURVA REAL: Solo abajo */
+    color: white;
+}
+
+.card {
+    flex: 1;
+    max-width: 500px;
+    padding: 45px;
+    border-radius: 35px;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+/* Contenedor para que el texto no se pegue a los bordes de la pantalla */
+.content-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    flex: 1;
+}
+
+.hero-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.text-side { max-width: 600px; }
+
+.exp-badge {
+    background: rgba(255,255,255,0.15);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.text-side h1 {
+    font-size: 3.8rem;
+    margin: 25px 0;
+    line-height: 1.1;
+    font-weight: 800;
+}
+
+.text-side p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* El círculo con rayas blancas de la derecha */
+.dashed-circle {
+    width: 320px;
+    height: 320px;
+    border: 2px dashed rgba(255,255,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.inner-logo {
+    width: 110px;
+    filter: brightness(0) invert(1);
+}
+
+/* Tarjetas Misión y Visión flotando */
+.overlap-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: -100px; /* Este negativo las sube sobre el bloque azul */
+    padding: 0 20px;
+}
+
+.info-card {
+    width: 450px;
+    padding: 50px;
+    border-radius: 35px;
+    color: white;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.green { background-color: var(--primary-green); }
+.blue { background-color: var(--dark-blue); }
+.yellow { background-color: var(--gold); }
+
+
+:root {
+    --green-brand: #7eb327;
+    --blue-brand: #2c3e8c;
+    --gradiente-real: linear-gradient(135deg, #2c3e8c 0%, #3d5bc4 45%, #7eb327 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* El Hero que ocupa TODO el alto del navegador */
+.hero-full {
+    width: 100%;
+    height: 100vh; /* 100% del alto de la ventana */
+    background: var(--gradiente-real);
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el contenido verticalmente */
+    color: white;
+    padding: 40px 0;
+    position: relative;
+}
+
+.hero-container {
+    max-width: 1250px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Separa el texto arriba y las tarjetas abajo */
+    height: 80%; /* Para dar aire entre elementos */
+}
+
+/* Distribución de Título y Círculo */
+.hero-main-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.badge {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* El círculo de la derecha */
+.dashed-circle {
+    width: 350px;
+    height: 350px;
+    border: 2px dashed rgba(255,255,255,0.4);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo-inner {
+    width: 320px;
+    filter: brightness(0) invert(1);
+}
+
+/* Las tarjetas de Misión/Visión ahora son parte del bloque */
+.hero-cards-row {
+    display: flex;
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.mini-card {
+    flex: 1; /* Hace que ambas midan lo mismo */
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.mini-card.green { background-color: var(--green-brand); }
+.mini-card.blue { background-color: var(--blue-brand); }
+
+.mini-card h2 { margin-bottom: 10px; font-size: 1.8rem; }
+
+.icon-wrap {
+    background: rgba(255,255,255,0.2);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+/* Estilos para la sección de texto detallado */
+.about-detailed {
+    padding: 100px 0;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.content-wrapper-small {
+    max-width: 850px; /* Ancho reducido para mejor legibilidad */
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+.section-title {
+    display: block;
+    color: var(--primary-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.main-description {
+    font-size: 1.6rem;
+    color: var(--dark-blue);
+    line-height: 1.4;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+.secondary-description, .closing-text {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Diseño de las cifras destacadas */
+.stats-mini-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin: 40px 0;
+    padding: 30px;
+    background: #fcfcfc;
+    border-radius: 20px;
+    border: 1px solid #eee;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-item .number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--primary-green);
+}
+
+.stat-item .label {
+    font-size: 0.9rem;
+    color: #888;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 50px;
+    background-color: #ddd;
+}
+
+/* Animación sutil al entrar (opcional) */
+.about-detailed {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.installations {
+    padding: 80px 0;
+    background-color: #ffffff;
+}
+
+.title-centered {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--dark-blue);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+/* Línea decorativa debajo del título (como en la referencia) */
+.underline {
+    width: 60px;
+    height: 4px;
+    background: var(--primary-green);
+    margin: 0 auto 50px auto;
+    border-radius: 2px;
+}
+
+/* Cuadrícula de Imágenes */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 3fr));
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.gallery-item {
+    position: relative;
+    height: 450px;
+    border-radius: 20px;
+    overflow: hidden; /* Corta la imagen para que respete el radio */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta la imagen sin deformarla */
+    transition: transform 0.5s ease;
+}
+
+/* Efecto al pasar el ratón */
+.gallery-item:hover img {
+    transform: scale(1.1); /* Zoom sutil */
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(44, 62, 140, 0.8), transparent);
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+.overlay span {
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.mission-vision-section {
+    padding: 100px 0;
+}
+
+.mission-vision-overlap {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+    margin-top: 80px; /* Espacio respecto al texto de arriba */
+    margin-bottom: 200px; /* EL TRUCO: Empuja las tarjetas hacia afuera del hero */
+    z-index: 10; /* Asegura que estén por encima de lo que sigue */
+}
+
+.mv-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap; /* Para que en móviles se pongan una sobre otra */
+}
+
+.mv-card {
+    flex: 1;
+    min-width: 320px;
+    max-width: 550px;
+    background: #ffffff;
+    padding: 50px 40px;
+    border-radius: 35px;
+    display: flex;
+    gap: 25px;
+    transition: all 0.4s ease;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.05);
+    border: 1px solid rgba(0,0,0,0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto al pasar el mouse */
+.mv-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px rgba(44, 62, 140, 0.1);
+}
+
+/* Decoración de color lateral para diferenciar Misión de Visión */
+.mv-card.mission { border-left: 8px solid var(--primary-green); }
+.mv-card.vision { border-left: 8px solid var(--dark-blue); }
+
+.mv-icon-box {
+    background: #f4f7f0;
+    width: 70px;
+    height: 70px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.mission .mv-icon-box { color: var(--primary-green); }
+.vision .mv-icon-box { color: var(--dark-blue); }
+
+.mv-text h2 {
+    font-size: 1.8rem;
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.mv-text p {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Detalle visual: un círculo de fondo muy tenue */
+.mv-card::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: rgba(0,0,0,0.02);
+    border-radius: 50%;
+    bottom: -50px;
+    right: -50px;
+}
+
+/* --- FOOTER STYLES --- */
+.main-footer {
+    background-color: #1a1a1a; /* Un gris casi negro elegante */
+    background-color: var(--blue-brand);
+    color: #ffffff;
+    padding: 60px 0 20px 0;
+    font-family: 'Montserrat', sans-serif;
+    margin-top: 50px;
+    flex-shrink: 0; /* Evita que el footer se aplaste */;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr; /* Tres columnas desiguales */
+    gap: 40px;
+    padding: 0 20px;
+}
+
+.footer-section h4 {
+    color: #f1c40f; /* Un amarillo similar al de tu card para resaltar */
+    color: var(--green-brand);
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.footer-section p {
+    line-height: 1.6;
+    font-size: 1.2rem;
+    color: #ccc;
+}
+
+/* Branding Column */
+.footer-logo {
+    width: 50px;
+    margin-right: 10px;
+    filter: brightness(0) invert(1); /* Convierte el logo a blanco si es necesario */
+}
+
+.branding .brand-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.branding p {
+    margin-top: 15px;
+}
+
+/* Links Column */
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #f1c40f;
+}
+
+/* Contact Column */
+.contact a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    border-top: 1px solid #333;
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-logo {
+        margin: 0 auto;
+    }
+}
+
+/* Contenedor del dropdown */
+.has-dropdown {
+    position: relative; /* Base para posicionar el menú */
+}
+
+/* Estilo base del menú oculto */
+.dropdown {
+    opacity: 0;             /* Totalmente transparente */
+    visibility: hidden;      /* Oculto para el mouse */
+    display: block;          /* Lo dejamos en block para que la animación funcione */
+    position: absolute;
+    top: 120%;              /* Empieza un poco más abajo */
+    left: 0;
+    background-color: #ffffff;
+    min-width: 280px;
+    list-style: none;
+    padding: 15px 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    z-index: 2000;
+    
+    /* LA MAGIA: Transición suave */
+    transition: all 0.4s ease; 
+    transform: translateY(10px); /* Efecto de que sube al aparecer */
+}
+
+/* Mostrar al pasar el mouse */
+.has-dropdown:hover .dropdown {
+    opacity: 1;             /* Se vuelve visible */
+    visibility: visible;
+    top: 100%;              /* Sube a su posición original */
+    transform: translateY(0);
+}
+
+/* Estilos de los links dentro del menú (Reset) */
+.dropdown li {
+    width: 100%;
+    margin: 0;
+}
+
+.dropdown li a {
+    color: var(--dark-blue) !important;
+    padding: 12px 25px !important;
+    display: block !important;
+    text-transform: none !important; /* Quita las mayúsculas rígidas */
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    background-color: transparent !important; /* Quita el fondo de botón */
+    border-radius: 0 !important; /* Quita el ovalado */
+    box-shadow: none !important; /* Quita la sombra del botón activo */
+    transition: background 0.3s ease;
+    text-align: left;
+}
+
+/* Efecto Hover dentro del menú */
+.dropdown li a:hover {
+    background-color: rgba(145, 209, 34, 0.1) !important;
+    color: var(--primary-green) !important;
+}
+
+
+/* Opcional: Ajuste para que el área de detección no se rompa */
+.has-dropdown::after {
+    content: "";
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+}
+
+
+
+
+
+
+
+
+/* Contenedor principal de la tarjeta de noticias */
+.news-card {
+  display: flex;
+  flex-direction: column; /* Alinea el contenido principal y el extracto verticalmente */
+  border-top: 1px solid #aaa; /* Línea arriba */
+  border-bottom: 1px solid #aaa; /* Línea abajo */
+  padding: 15px 0; /* Espaciado interno */
+  margin-bottom: 20px; /* Margen inferior entre tarjetas */
+}
+
+/* Contenido principal (imagen y título) */
+.news-main-content {
+  display: flex;
+  align-items: flex-start; /* Alinea los elementos al principio verticalmente */
+}
+
+/* Contenedor de la imagen */
+.news-image-container {
+  flex: 0 0 550px; /* Imagen de ancho fijo */
+  margin-right: 15px; /* Espacio a la derecha de la imagen */
+}
+
+.news-image-container img {
+  width: 100%; /* La imagen ocupa todo el ancho de su contenedor */
+  height: auto; /* Mantiene la proporción de aspecto */
+}
+
+/* Contenedor del texto (título y fecha) */
+.news-text-content {
+  flex: 1; /* El texto ocupa el espacio restante */
+}
+
+.news-text-content h2 {
+  font-size: 1.2rem;
+  margin-top: 0; /* Elimina el margen superior predeterminado */
+  margin-bottom: 5px; /* Espacio entre el título y la fecha */
+}
+
+.news-date {
+  font-size: 0.9rem;
+  color: #888;
+  margin-top: 0; /* Elimina el margen superior predeterminado */
+  margin-bottom: 0; /* Elimina el margen inferior predeterminado */
+}
+
+/* Extracto de la noticia */
+.news-excerpt {
+  font-size: 1rem;
+  margin-top: 10px; /* Espacio entre el contenido principal y el extracto */
+  margin-bottom: 0; /* Elimina el margen inferior predeterminado */
+}
+
+/* Imagen pequeña o icono dentro del extracto */
+.inline-icon {
+  width: 18px;
+  height: auto;
+  margin-right: 5px; /* Espacio a la derecha del icono */
+  vertical-align: middle; /* Alinea verticalmente con el texto */
+}
+
+/* Enlace "más›" */
+.more-link {
+  color: #55a630; /* Color verde del enlace */
+  text-decoration: none; /* Elimina el subrayado */
+}
+
+.more-link:hover {
+  text-decoration: underline; /* Subrayado al pasar el ratón */
+}
+
+
+
+
+/* Sección de descargas */
+.downloads-section {
+    padding: 60px 0;
+    background-color: transparent;
+}
+
+.dropdown-container {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* El botón principal */
+.dropdown-trigger {
+    width: 100%;
+    padding: 15px 25px;
+    background: var(--dark-blue);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+
+.dropdown-trigger:hover {
+    background: #3d5bc4;
+}
+
+/* La lista de descargas (oculta por defecto) */
+.download-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    max-height: 0; /* Cerrado */
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+/* Clase que activaremos con JS */
+.download-list.active {
+    max-height: 500px; /* Suficiente para varios archivos */
+    opacity: 1;
+    padding: 10px 0;
+}
+
+/* Cada fila de archivo */
+.download-list li a {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    text-decoration: none;
+    color: var(--dark-blue);
+    font-weight: 500;
+    transition: background 0.3s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.download-list li:last-child a {
+    border-bottom: none;
+}
+
+.download-list li a:hover {
+    background: rgba(145, 209, 34, 0.1);
+    color: var(--primary-green);
+}
+
+/* Icono de PDF */
+.pdf-icon {
+    width: 24px;
+    height: auto;
+    margin-right: 15px;
+}
+
+/* Animación de la flecha */
+.arrow {
+    transition: transform 0.3s ease;
+}
+.active-arrow {
+    transform: rotate(180deg);
+}

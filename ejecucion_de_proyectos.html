@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asogauca</title>
+    <link rel="icon" type="image/png" href="media/logo slogan.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="media/logo slogan.svg" alt="Logo" class="main-logo">
+            <span class="brand-name">Asogauca</span>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="programaciones.html">Programaciones</a></li>
+                <li class="has-dropdown">
+                    <a href="servicios.html" class="active">Servicios</a>
+                    <ul class="dropdown">
+                        <li><a href="ciclos_de_vacunacion.html">Ciclos de vacunación</a></li>
+                        <li><a href="capacitacion_y_formacion.html">Capacitación y formación</a></li>
+                        <li><a href="ejecucion_de_proyectos.html">Ejecución de proyectos</a></li>
+                    </ul>
+                </li>
+                <li class="has-dropdown">
+                    <a href="informes.html">Informes</a>
+                    <ul class="dropdown">
+                        <li><a href="financiero.html">financiero</a></li>
+                        <li><a href="resoluciones.html">resoluciones</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <a href="#" class="btn-nav">Contáctanos</a>
+    </header>
+
+    <div class="content-wrapper"> 
+        <main style="padding: 100px 20px; text-align: center;">
+            <p class="secondary-description"> <strong>Servicios en ejecución de proyectos:</strong> Gestionamos, administramos y ejecutamos proyectos de iniciativas del orden agropecuario, productivo, de capacitación, asistencias técnicas rural y emprendimientos agroindustriales entre otros.</p>
+            <p class="secondary-description">Proyectos Ejecutados:</p><br>
+            <ul class="secondary-description">
+                <li>Desarrollo productivo, a través del cultivo del caucho.</li>
+                <li>Apoyo a la actividad productiva de caucho mediante el sostenimiento de 100 hectáreas</li>
+                <li>Desarrollo productivo, a través de una iniciativa ovino-caprino.</li>
+                <li>Establecimiento del Agronegocio “Maracuyá” en el Bajo Cauca municipio de Caucasia</li>
+                <li>Fortalecimiento de la cadena ovina en el Bajo Cauca</li>
+                <li>Incremento de la producción de carne y leche mediante el mejoramiento genético con la inseminación artificial en la subregión del Bajo Cauca  Antioqueño.</li>
+                <li>Rehabilitar 100 hectáreas de áreas degradadas por la minería informal con Acacia Mangium.</li>
+                <li>Adecuación y mantenimiento de sitios para el establecimiento de sistemas silvopastoriles en el Bajo Cauca Antioqueño.</li>
+                <li>Establecimiento de un núcleo de multiplicación genética de Ganado ovino para el Bajo Cauca Antioqueño.</li>
+                <li>Fortalecimiento Productivo y Comercial de 400 Ganaderos dedicados al sistema Doble Propósito</li>
+                <li>Proyecto Centro de Acopio de leche: Contamos con un centro de acopio y procesamiento de leche, con capacidad de recibo de 4.000 litros diarios.</li>
+                <li>Siembra de 10 hectáreas de maíz para ensilaje.</li>
+            </ul>
+        
+            <div class="dropdown-container">
+                    <button class="dropdown-trigger">
+                        Seleccionar archivo para descargar
+                        <span class="arrow">▼</span>
+                    </button>
+
+                    <ul class="download-list">
+                        <li>
+                            <a href="documentos/INFORME DE GESTIÓN Y ACTIVIDADES 2025.pptx" download>
+                                <img src="media/powerpoint.png" alt="PowerPoint" class="pdf-icon">
+                                <span>INFORME DE GESTIÓN Y ACTIVIDADES 2025</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="documentos/PRESENTACION ASOGAUCA .pptx" download>
+                                <img src="media/powerpoint.png" alt="PowerPoint" class="pdf-icon">
+                                <span>PRESENTACIÓN ASOGAUCA</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-section branding">
+                <div class="logo-container">
+                    <img src="media/logo slogan.svg" alt="Logo Asogauca" class="footer-logo">
+                    <span class="brand-name">Asogauca</span>
+                </div>
+                <p>Representando y fortaleciendo el sector agropecuario de nuestra región desde 1997.</p>
+            </div>
+
+            <div class="footer-section links">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="programaciones.html">Programaciones</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="informes.html">Informes</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section contact">
+                <h4>Contacto</h4>
+                <p><strong>Ubicación:</strong> Coliseo de Ferias Jaime Yepes Rodríguez - Km 6 Troncal - Campo Alegre</p>
+                <p>Caucasia, Antioquia</p>
+                <p><strong>Celulares:</strong> 311 761 74 26 - 313 744 44 08</p>
+                <p><strong>E-mail:</strong> <a href="mailto:asogauca@gmail.com">asogauca@gmail.com</a></p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Asogauca - Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        const trigger = document.querySelector('.dropdown-trigger');
+        const list = document.querySelector('.download-list');
+        const arrow = document.querySelector('.arrow');
+
+        trigger.addEventListener('click', () => {
+            list.classList.toggle('active');
+            arrow.classList.toggle('active-arrow');
+        });
+    </script>
+</body>
+</html>
